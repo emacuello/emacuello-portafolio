@@ -1,0 +1,46 @@
+---
+interface Props {
+	title: string;
+	tech: string;
+	techClass?: string;
+	caseHref: string;
+	caseClass: string;
+	appHref: string;
+	appLabel?: string;
+}
+const {
+	title,
+	tech,
+	techClass,
+	caseHref,
+	caseClass,
+	appHref,
+	appLabel = 'Abrir la app',
+} = Astro.props;
+---
+
+<div class="flex flex-col justify-center gap-3.5">
+	<h3
+		class="text-[clamp(34px,3.6vw,52px)] leading-none font-[760] tracking-[-0.035em] [font-stretch:110%]"
+	>
+		{title}
+	</h3>
+	<p class="max-w-[46ch]"><slot /></p>
+	<p class:list={['font-semibold', techClass]}>{tech}</p>
+	<div class="mt-1.5 flex flex-wrap gap-3">
+		<a
+			href={caseHref}
+			aria-label={`Ver el caso ${title}`}
+			class:list={['boton', caseClass]}
+		>
+			Ver el caso
+		</a>
+		<a
+			href={appHref}
+			aria-label={`${appLabel} de ${title}`}
+			class="boton font-semibold inset-ring-[1.5px] inset-ring-current"
+		>
+			{appLabel}
+		</a>
+	</div>
+</div>

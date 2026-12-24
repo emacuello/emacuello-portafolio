@@ -136,10 +136,12 @@ Rama `rediseno`, un commit por fase como mínimo y un solo merge al final, para 
 **Listo cuando:** el tema cambia, persiste al recargar y al navegar, y no hay destello.
 
 ### Fase 2. Inicio
-- [ ] `Hero`: nombre, rol, avatar por tema y lista de enlaces.
-- [ ] `Pipeline` y `Proyects`: Adoptree con el pipeline de seis pasos, Emax y YouDrive en dos columnas, Emacommerce azul a lo ancho. Las cuatro con "Ver el caso" y el enlace a la app o a la documentación.
-- [ ] `Experience`, `Skills` y `Contact`.
-- [ ] Anclas nuevas: `#proyectos`, `#experiencia`, `#herramientas`, `#contacto`.
+- [x] `Hero`: nombre, rol, avatar por tema y lista de enlaces.
+- [x] `Pipeline` y `Proyects`: Adoptree con el pipeline de seis pasos, Emax y YouDrive en dos columnas, Emacommerce azul a lo ancho. Las cuatro con "Ver el caso" y el enlace a la app o a la documentación.
+- [x] `Experience`, `Skills` y `Contact`.
+- [x] Anclas nuevas: `#proyectos`, `#experiencia`, `#herramientas`, `#contacto`.
+
+Dos ajustes sobre el canvas: entre 900 y 1435 px el avatar se achica para que los enlaces laterales entren, y por debajo de 352 px los títulos de sección bajan de 44 px.
 
 **Listo cuando:** coincide con "Inicio" e "Inicio en el celular" en ambos temas.
 
@@ -183,7 +185,6 @@ Salen de estas páginas, porque el canvas no los incluye: diagramas entidad-rela
 
 | Riesgo | Cómo se maneja |
 |---|---|
-| El nombre gigante desborda en anchos intermedios | Usar los `clamp()` del canvas y probar alrededor de 900 px, donde cambia la grilla |
 | Se descargan los dos avatares (día y noche) | `loading="lazy"` en ambos: el oculto no se pide. Medir el efecto en LCP |
 | En el celular, el menú solo muestra Contacto y el tema | Es lo que define el canvas; las secciones se alcanzan con scroll |
 | Enlaces viejos a `/#proyects` | Abren el inicio sin saltar a la sección. Se acepta |

@@ -1,39 +1,176 @@
 ---
-import ContentProyectsPreview from './ContentProyectsPreview.astro';
-import { contentPreviewYoudrive } from '../utils/contentYoudrive';
-import { contentPreviewEmaxPelu } from '../utils/contentEmaxPelu';
-import { contentPreviewEmacommerce } from '../utils/contentEmacommerce';
-import { contentPreviewAdoptree } from '../utils/contentAdoptree';
+import { Image } from 'astro:assets';
+import Pipeline from './Pipeline.astro';
+import ProyectCard from './ProyectCard.astro';
+import adoptree from '../assets/adoptree/inicio.jpg';
+import grafana from '../assets/adoptree/node-exporter.jpg';
+import emax from '../assets/emax/inicio.jpg';
+import youdrive from '../assets/youdrive/inicio.jpg';
+import swagger from '../assets/emacommerce/swagger.jpg';
+
+const card = 'flex flex-col justify-between gap-9 overflow-hidden rounded-[28px]';
+const text = 'px-[clamp(20px,3vw,44px)] pt-[clamp(28px,3vw,44px)]';
+const shot =
+	'ml-[clamp(20px,3vw,44px)] h-[330px] w-[calc(100%-clamp(20px,3vw,44px))] max-w-none rounded-tl-[14px] object-cover';
 ---
 
-<section id="proyects" class="pt-12 pb-12 cursor-default">
-	<h1
-		class="text-4xl font-extrabold leading-tight lg:text-6xl cursor-default text-center animate-text-gradient bg-linear-to-r from-[#b2a8fd] via-[#8678f9] to-[#c7d2fe] bg-[200%_auto] bg-clip-text text-transparent"
+<section id="proyectos">
+	<h2
+		class="titulo px-[max(4vw,20px)] pt-[clamp(64px,8vw,120px)] pb-10"
 	>
 		Proyectos
-	</h1>
-	<div class="container mx-auto p-5">
-		<div class="flex flex-wrap -mx-1 sm:-mx-4">
-			<!-- Adoptree 👇 -->
-			<ContentProyectsPreview
-				contentPreview={contentPreviewAdoptree}
-				moreInfo="/adoptree"
+	</h2>
+
+	<div class="flex flex-col gap-4 px-[max(1.1vw,8px)]">
+		<article
+			class="overflow-hidden rounded-[28px] bg-[#0d3f43] px-[clamp(20px,3vw,44px)] py-[clamp(28px,4.4vw,64px)] text-white"
+		>
+			<div
+				class="grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14"
+			>
+				<div class="flex flex-col items-start gap-[22px]">
+					<h3
+						class="text-[clamp(48px,6vw,88px)] leading-[0.96] font-[780] tracking-[-0.04em] [font-stretch:112%]"
+					>
+						Adoptree
+					</h3>
+					<p class="max-w-[36ch] text-[20px]">
+						Plataforma para adoptar un árbol cítrico y recibir la cosecha en
+						casa. Fui el único DevOps del equipo: armé el CI/CD, los entornos de
+						desarrollo y producción, y el monitoreo.
+					</p>
+					<p class="font-semibold text-[#ffb56b]">
+						NestJS, React, Docker, GitHub Actions, Grafana
+					</p>
+					<div class="flex flex-wrap gap-3">
+						<a
+							href="/adoptree"
+							aria-label="Ver el caso Adoptree"
+							class="boton bg-[#ff8a1f] text-tinta">Ver el caso</a
+						>
+						<a
+							href="https://adoptree.emacuello.dev/"
+							aria-label="Abrir la app de Adoptree"
+							class="boton border-[1.5px] border-white/60 font-semibold"
+							>Abrir la app</a
+						>
+					</div>
+				</div>
+				<div class="relative pb-[15%]">
+					<Image
+						src={adoptree}
+						alt="Página de inicio de Adoptree"
+						widths={[480, 800, 1376]}
+						sizes="(max-width: 900px) 92vw, 54vw"
+						class="aspect-[1376/750] w-full rounded-[14px] object-cover object-top"
+					/>
+					<Image
+						src={grafana}
+						alt="Dashboard de Grafana con el uso de CPU y memoria del servidor de Adoptree"
+						widths={[320, 640, 1299]}
+						sizes="(max-width: 900px) 55vw, 33vw"
+						class="absolute bottom-0 left-[-4%] w-3/5 rounded-xl shadow-[0_24px_60px_rgb(0_0_0/0.5)]"
+					/>
+				</div>
+			</div>
+			<p class="mt-[clamp(40px,5vw,72px)] mb-[18px] text-[20px] font-[650]">
+				Así llega un cambio a producción
+			</p>
+			<Pipeline
+				steps={[
+					'Merge a main',
+					'Build, lint y tests',
+					'Imagen de Docker',
+					'Docker Hub',
+					'SSH al servidor',
+					'Docker Compose actualiza la API',
+				]}
+				step="bg-[#1f6163]"
+				last="bg-[#ff8a1f] text-tinta"
 			/>
-			<!-- Emax Peluqueria v2 👇 -->
-			<ContentProyectsPreview
-				contentPreview={contentPreviewEmaxPelu}
-				moreInfo="/emaxpeluqueria"
-			/>
-			<!-- You Drive 👇 -->
-			<ContentProyectsPreview
-				contentPreview={contentPreviewYoudrive}
-				moreInfo="/youdrive"
-			/>
-			<!-- Emacommerce v1 👇 -->
-			<ContentProyectsPreview
-				contentPreview={contentPreviewEmacommerce}
-				moreInfo="/emacommerce"
-			/>
+			<p class="mt-[18px] text-[#cde6e4]">
+				Si un paso falla, se abre un issue en GitHub asignado a quien hizo el
+				cambio.
+			</p>
+		</article>
+
+		<div class="grid gap-4 md:grid-cols-2">
+			<article class:list={[card, 'bg-[#2a0f33] text-white']}>
+				<div class={text}>
+					<ProyectCard
+						title="Emax Peluquería"
+						tech="NestJS, Express, React, Redis, MongoDB"
+						techClass="text-[#e3b4f5]"
+						caseHref="/emaxpeluqueria"
+						caseClass="bg-[#e3b4f5] text-[#1c0a24]"
+						appHref="https://emaxpeluqueria.vercel.app/"
+					>
+						Turnos y tienda para una peluquería. La hice completa, del modelo de
+						datos al despliegue: un API gateway y cuatro microservicios que se
+						comunican por HTTP y Redis.
+					</ProyectCard>
+				</div>
+				<Image
+					src={emax}
+					alt="Página de inicio de Emax Peluquería"
+					widths={[610, 1010]}
+					sizes="max(610px, 46vw)"
+					class={`${shot} object-left-top`}
+				/>
+			</article>
+			<article class:list={[card, 'bg-lima text-lima-texto']}>
+				<div class={text}>
+					<ProyectCard
+						title="YouDrive"
+						tech="NestJS, Next.js, PostgreSQL, Socket.io, AWS"
+						techClass="text-lima-acento"
+						caseHref="/youdrive"
+						caseClass="bg-lima-boton text-lima-boton-texto"
+						appHref="https://youdrive.emacuello.dev/"
+					>
+						Alquiler de autos entre personas, proyecto final de Henry en un
+						equipo de siete. Hice la autenticación, los pagos, el chat en tiempo
+						real y el despliegue en AWS EC2.
+					</ProyectCard>
+				</div>
+				<Image
+					src={youdrive}
+					alt="Portada de YouDrive con un auto blanco"
+					widths={[400, 630]}
+					sizes="(max-width: 900px) 92vw, 46vw"
+					class={`${shot} object-[center_60%]`}
+				/>
+			</article>
 		</div>
+
+		<article
+			class="grid gap-10 overflow-hidden rounded-[28px] bg-azul text-white md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14"
+		>
+			<div
+				class="grid py-[clamp(28px,3vw,44px)] pr-5 pl-[clamp(20px,3vw,44px)]"
+			>
+				<ProyectCard
+					title="Emacommerce"
+					tech="NestJS, TypeORM, PostgreSQL, Docker"
+					techClass="text-[#dce6ff]"
+					caseHref="/emacommerce"
+					caseClass="bg-white text-tinta"
+					appHref="https://emacommerce.vercel.app/api"
+					appLabel="Ver la documentación"
+				>
+					API REST de un ecommerce, documentada con Swagger. Cada push a la rama
+					principal publica una nueva imagen en Docker Hub con GitHub Actions.
+				</ProyectCard>
+			</div>
+			<div class="pt-[clamp(20px,3vw,44px)] pl-5">
+				<Image
+					src={swagger}
+					alt="Documentación de la API de Emacommerce en Swagger"
+					widths={[580, 800, 1374]}
+					sizes="max(580px, 54vw)"
+					class="h-[340px] w-full rounded-tl-[14px] object-cover object-[left_84%] dark:hue-rotate-180 dark:invert"
+				/>
+			</div>
+		</article>
 	</div>
 </section>

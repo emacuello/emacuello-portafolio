@@ -95,3 +95,29 @@
 		outline-offset: 4px;
 	}
 }
+
+@utility titulo {
+	font-size: clamp(min(44px, 12.5vw), 5.6vw, 84px);
+	line-height: 1;
+	font-weight: 780;
+	font-stretch: 112%;
+	letter-spacing: -0.035em;
+}
+
+@utility boton {
+	display: inline-flex;
+	align-items: center;
+	min-height: 52px;
+	padding-inline: 22px;
+	border-radius: 14px;
+	font-weight: 680;
+}
+
+/* Fila de dos columnas: rótulo y contenido */
+@utility fila {
+	display: grid;
+	gap: 8px 32px;
+	@variant md {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+	}
+}
