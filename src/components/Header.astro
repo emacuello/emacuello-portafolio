@@ -10,7 +10,8 @@ const { home = false } = Astro.props;
 const link = 'hidden py-3 md:block';
 ---
 
-<header class="flex min-h-23 items-center justify-between gap-6">
+{/* z-1: la caja de texto del título gigante sube sobre el encabezado y taparía los clics */}
+<header class="relative z-1 flex min-h-23 items-center justify-between gap-6">
 	<a
 		href={home ? '#inicio' : '/'}
 		aria-label={home ? 'emacuello, inicio' : 'emacuello, volver al inicio'}
