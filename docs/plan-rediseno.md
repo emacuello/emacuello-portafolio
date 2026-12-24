@@ -131,7 +131,7 @@ Rama `rediseno`, un commit por fase como mínimo y un solo merge al final, para 
 - [x] Tokens, tipografía, foco visible y `prefers-reduced-motion` en `global.css`; quitar las animaciones viejas.
 - [x] `Layout.astro`: `lang="es"`, descripción por página, canonical, Open Graph y script de tema. Definir `site` en `astro.config.mjs`.
 - [x] `Logo`, `ThemeToggle`, `Header` y `Footer`.
-- [x] Favicon con el logo "ec" sobre azul.
+- [x] Favicon: la foto de perfil de GitHub, como antes del rediseño (no el logo "ec" del canvas).
 
 **Listo cuando:** el tema cambia, persiste al recargar y al navegar, y no hay destello.
 

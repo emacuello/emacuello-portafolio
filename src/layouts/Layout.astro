@@ -25,7 +25,12 @@ const url = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
 			} catch {}
 		</script>
 		<Font cssVariable="--font-mona" preload />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<!-- Foto de perfil de GitHub: se actualiza sola al cambiarla allá -->
+		<link
+			rel="icon"
+			type="image/png"
+			href="https://avatars.githubusercontent.com/u/84103575?v=4&s=96"
+		/>
 		<link rel="canonical" href={url} />
 		<title>{title}</title>
 		<meta name="description" content={description} />

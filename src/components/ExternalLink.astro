@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+---
+
+<a {...Astro.props} target="_blank" rel="noopener"
+	><slot /><span class="sr-only"> (se abre en otra pestaña)</span></a
+>

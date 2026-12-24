@@ -1,4 +1,5 @@
 ---
+import ExternalLink from './ExternalLink.astro';
 import Avatar from './Avatar.astro';
 ---
 
@@ -20,16 +21,18 @@ import Avatar from './Avatar.astro';
 			>ema.cuello1010@gmail.com</a
 		>
 		<div class="flex flex-wrap gap-3">
-			<a
+			<ExternalLink
 				href="https://contacto.emacuello.dev/"
 				class="boton min-h-[54px] bg-azul px-6 font-[650] text-white"
-				>Enviar un mensaje</a
 			>
-			<a
+				Enviar un mensaje
+			</ExternalLink>
+			<ExternalLink
 				href="https://www.linkedin.com/in/vcuellojrs/"
 				class="boton min-h-[54px] bg-tinta px-6 font-[650] text-white inset-ring-[1.5px] inset-ring-white/28"
-				>LinkedIn</a
 			>
+				LinkedIn
+			</ExternalLink>
 		</div>
 	</div>
 	<div class="aspect-[5/3.05] overflow-hidden">

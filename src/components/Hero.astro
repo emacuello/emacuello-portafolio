@@ -1,4 +1,5 @@
 ---
+import ExternalLink from './ExternalLink.astro';
 import Avatar from './Avatar.astro';
 import Header from './Header.astro';
 
@@ -52,18 +53,18 @@ const row = 'flex justify-between border-t border-hilo py-[13px]';
 			/>
 		</div>
 		<div class="relative flex flex-col pb-7 font-[550] md:pb-16">
-			<a href="https://github.com/emacuello" class={row}>
+			<ExternalLink href="https://github.com/emacuello" class={row}>
 				<span>GitHub</span><span>emacuello</span>
-			</a>
-			<a href="https://www.linkedin.com/in/vcuellojrs/" class={row}>
+			</ExternalLink>
+			<ExternalLink href="https://www.linkedin.com/in/vcuellojrs/" class={row}>
 				<span>LinkedIn</span><span>vcuellojrs</span>
-			</a>
-			<a
+			</ExternalLink>
+			<ExternalLink
 				href="https://drive.usercontent.google.com/uc?id=1ptTykPqdGKLhTaSOF_bsGOw35NLveY3P&export=download"
 				class={row}
 			>
 				<span>CV</span><span>Descargar PDF</span>
-			</a>
+			</ExternalLink>
 			<p class={row}><span>Desde</span><span>Argentina</span></p>
 		</div>
 	</div>

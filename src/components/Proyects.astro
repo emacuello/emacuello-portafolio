@@ -1,4 +1,5 @@
 ---
+import ExternalLink from './ExternalLink.astro';
 import { Image } from 'astro:assets';
 import Pipeline from './Pipeline.astro';
 import ProyectCard from './ProyectCard.astro';
@@ -48,12 +49,12 @@ const shot =
 							aria-label="Ver el caso Adoptree"
 							class="boton bg-naranja text-tinta">Ver el caso</a
 						>
-						<a
+						<ExternalLink
 							href="https://adoptree.emacuello.dev/"
-							aria-label="Abrir la app de Adoptree"
 							class="boton border-[1.5px] border-white/60 font-semibold"
-							>Abrir la app</a
 						>
+							Abrir la app<span class="sr-only"> de Adoptree</span>
+						</ExternalLink>
 					</div>
 				</div>
 				<div class="relative pb-[15%]">
