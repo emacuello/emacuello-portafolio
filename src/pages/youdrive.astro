@@ -1,24 +1,126 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Contact from '../components/Contact.astro';
-import Carrousel from '../components/Carrousel.astro';
-import { youdriveImgs, youdriveContent } from '../utils/contentYoudrive';
-import AboutProyect from '../components/AboutProyect.astro';
-import BackyFront from '../components/BackyFront.astro';
-import ExtraContent from '../components/ExtraContent.astro';
-import ProyectSkills from '../components/ProyectSkills.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseRow from '../components/CaseRow.astro';
+import CaseNext from '../components/CaseNext.astro';
+import Pipeline from '../components/Pipeline.astro';
+import auto from '../assets/youdrive/auto.webp';
+import catalogo from '../assets/youdrive/catalogo.jpg';
+import publicacion from '../assets/youdrive/publicacion.jpg';
+
+const lead =
+	'Alquiler de autos entre personas, sin una empresa en el medio.';
+const boton = 'bg-lima-boton text-lima-boton-texto';
+const captura = {
+	sizes: '(max-width: 900px) 92vw, 46vw',
+	class: 'w-full rounded-2xl',
+};
 ---
 
-<Layout title="YouDrive">
-	<h1
-		class="text-4xl font-extrabold leading-tight lg:text-6xl cursor-default text-center animate-text-gradient bg-linear-to-r from-[#b2a8fd] via-[#8678f9] to-[#c7d2fe] bg-[200%_auto] bg-clip-text text-transparent pt-2 pb-5 mb-5"
-	>
-		YouDrive
-	</h1>
-	<Carrousel imgUrl={youdriveImgs} />
-	<AboutProyect aboutProyect={youdriveContent} />
-	<BackyFront aboutProyect={youdriveContent} />
-	<ExtraContent aboutProyect={youdriveContent} />
-	<ProyectSkills aboutProyect={youdriveContent} />
-	<Contact />
+<Layout
+	title="YouDrive, caso de Emanuel Cuello"
+	description={lead}
+>
+	<main>
+		<CaseHero
+			title="YouDrive"
+			titleClass="text-[clamp(60px,18.8vw,304px)] leading-[0.9] text-lima-acento"
+			lead={lead}
+			appHref="https://youdrive.emacuello.dev/"
+			buttonClass={boton}
+			facts={{
+				Rol: 'Backend y despliegue',
+				Equipo: '7 personas',
+				Contexto: 'Proyecto final de Henry',
+				Fecha: 'Junio de 2024',
+			}}
+			repo="https://github.com/emacuello/youdrive-back"
+			wide
+			class="bg-lima text-lima-texto [--color-hilo:color-mix(in_srgb,currentColor_38%,transparent)]"
+		>
+			<div class="relative pt-7 pb-[34px] md:pt-0">
+				<div
+					class="absolute inset-x-[5%] bottom-[26px] h-[15%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(0_0_0/0.55),transparent)]"
+				>
+				</div>
+				<Image
+					src={auto}
+					alt="Auto blanco de la portada de YouDrive"
+					widths={[400, 680, 994]}
+					sizes="(max-width: 900px) 92vw, calc(92vw - 620px)"
+					class="relative w-full"
+					priority
+				/>
+			</div>
+		</CaseHero>
+
+		<section class="bg-[#2b2d30] px-lado py-[clamp(20px,4vw,56px)]">
+			<div
+				class="grid gap-5 md:grid-cols-[minmax(0,1.83fr)_minmax(0,1.98fr)]"
+			>
+				<Image
+					src={catalogo}
+					alt="Catálogo de YouDrive con filtros por marca, modelo y color"
+					widths={[480, 800, 1164]}
+					{...captura}
+				/>
+				<Image
+					src={publicacion}
+					alt="Publicación de un auto con precio por día y botón de reserva"
+					widths={[480, 800, 1300]}
+					{...captura}
+				/>
+			</div>
+		</section>
+
+		<section class="px-lado py-seccion">
+			<h2 class="subtitulo mb-11">Mi parte en el equipo</h2>
+			<CaseRow title="Autenticación">
+				Registro propio con contraseña cifrada con Bcrypt, o ingreso con Google.
+				En los dos casos la API emite un JWT y protege cada ruta según el rol.
+			</CaseRow>
+			<CaseRow title="Pagos">Reservas cobradas con Stripe.</CaseRow>
+			<CaseRow title="Chat en tiempo real">
+				Quien alquila y quien publica hablan dentro de la app, por WebSockets
+				con Socket.io.
+			</CaseRow>
+			<CaseRow title="Despliegue">
+				Backend en AWS EC2, detrás de Nginx y con certificado de ZeroSSL.
+				Frontend en Vercel.
+			</CaseRow>
+		</section>
+
+		<section
+			class="bg-lima px-lado py-seccion text-lima-texto"
+		>
+			<h2 class="subtitulo">Nada se publica sin pasar los filtros</h2>
+			<p class="mt-[18px] mb-11 max-w-[66ch] text-[20px]">
+				Cada publicación se revisa sola antes de aparecer. Las fotos solo se
+				guardan si pasan la revisión.
+			</p>
+			<Pipeline
+				large
+				steps={[
+					'Alguien publica su auto',
+					'Se filtran las palabras',
+					'Amazon Rekognition revisa las fotos',
+					'Se guarda en Cloudinary y se publica',
+				]}
+				step="bg-[#3a3d33] text-white"
+				last={boton}
+			/>
+			<p class="mt-5">
+				Además, los endpoints sensibles tienen un límite de peticiones para
+				frenar abusos.
+			</p>
+		</section>
+
+		<CaseNext
+			title="Emacommerce"
+			href="/emacommerce"
+			class="bg-[#2b2d30]"
+			buttonClass="bg-[#c6f432] text-tinta"
+		/>
+	</main>
 </Layout>

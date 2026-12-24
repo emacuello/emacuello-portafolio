@@ -1,0 +1,71 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import Avatar from './Avatar.astro';
+import Header from './Header.astro';
+
+const row = 'flex justify-between border-t border-hilo py-[13px]';
+---
+
+<section
+	class="overflow-hidden bg-(image:--luz) px-lado text-sobre"
+>
+	<Header home />
+	<h1
+		id="inicio"
+		class="mt-6 text-[min(19.6vw,150px)] leading-[0.92] font-extrabold tracking-[-0.045em] text-nombre [font-stretch:116%] md:text-center md:text-[clamp(68px,10.35vw,176px)]"
+	>
+		Emanuel Cuello
+	</h1>
+	<div
+		class="mt-7 grid items-end gap-x-5 md:mt-[max(-3.4vw,-52px)] md:grid-cols-[minmax(0,1fr)_minmax(0,min(660px,46vw))_minmax(0,1fr)]"
+	>
+		<div class="relative flex flex-col items-start gap-5 pb-7 md:pb-16">
+			<p
+				class="text-[30px] leading-[1.12] font-bold tracking-[-0.015em] [font-stretch:108%]"
+			>
+				Full Stack Developer &amp;&nbsp;SRE
+			</p>
+			<p class="max-w-[32ch] text-[19px] leading-[1.45]">
+				Desarrollo aplicaciones y automatizo su despliegue en AWS.
+			</p>
+			<a
+				href="#proyectos"
+				class="boton min-h-[54px] gap-2.5 bg-azul px-6 font-[650] text-white"
+			>
+				Ver proyectos
+				<svg
+					width="18"
+					height="18"
+					viewBox="0 0 18 18"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.2"
+					aria-hidden="true"
+				>
+					<path d="M9 2V15M3.5 9.5L9 15L14.5 9.5"></path>
+				</svg>
+			</a>
+		</div>
+		<div class="order-3 -mt-7 md:order-none md:mt-0">
+			<Avatar
+				alt="Avatar de Emanuel: pelo negro con rulos, anteojos y buzo"
+				sizes="(max-width: 900px) 92vw, min(660px, 46vw)"
+			/>
+		</div>
+		<div class="relative flex flex-col pb-7 font-[550] md:pb-16">
+			<ExternalLink href="https://github.com/emacuello" class={row}>
+				<span>GitHub</span><span>emacuello</span>
+			</ExternalLink>
+			<ExternalLink href="https://www.linkedin.com/in/vcuellojrs/" class={row}>
+				<span>LinkedIn</span><span>vcuellojrs</span>
+			</ExternalLink>
+			<ExternalLink
+				href="https://drive.usercontent.google.com/uc?id=1ptTykPqdGKLhTaSOF_bsGOw35NLveY3P&export=download"
+				class={row}
+			>
+				<span>CV</span><span>Descargar PDF</span>
+			</ExternalLink>
+			<p class={row}><span>Desde</span><span>Argentina</span></p>
+		</div>
+	</div>
+</section>

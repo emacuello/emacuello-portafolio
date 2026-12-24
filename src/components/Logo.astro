@@ -1,0 +1,27 @@
+---
+interface Props {
+	/** Texto accesible. Sin él, el logo es decorativo */
+	label?: string;
+}
+const { label } = Astro.props;
+---
+
+<svg
+	width="60"
+	height="24"
+	viewBox="0 0 100 40"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="7.5"
+	role={label ? 'img' : undefined}
+	aria-label={label}
+	aria-hidden={label ? undefined : 'true'}
+>
+	<path
+		d="M40.5 36H15A11 11 0 0 1 4 25V15A11 11 0 0 1 15 4H33A11 11 0 0 1 44 15V20.5H4"
+	></path>
+	<path d="M44 13.5H56"></path>
+	<path
+		d="M96 15A11 11 0 0 0 85 4H67A11 11 0 0 0 56 15V25A11 11 0 0 0 67 36H92.5"
+	></path>
+</svg>

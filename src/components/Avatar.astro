@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import dia from '../assets/avatar/dia.webp';
+import noche from '../assets/avatar/noche.webp';
+
+interface Props {
+	alt: string;
+	sizes: string;
+}
+const props = { ...Astro.props, widths: [400, 680, 940] };
+---
+
+{/* Con lazy, el navegador no descarga el avatar del tema oculto */}
+<Image src={dia} {...props} loading="lazy" class="w-full dark:hidden" />
+<Image src={noche} {...props} loading="lazy" class="hidden w-full dark:block" />

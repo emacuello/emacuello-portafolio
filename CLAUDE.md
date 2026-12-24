@@ -14,16 +14,14 @@ There are no tests or linter; `pnpm build` (type-check + build) is the only chec
 
 ## Architecture
 
-- Static output with the `@astrojs/vercel` adapter and Vercel Web Analytics enabled (`astro.config.mjs`).
-- `src/layouts/Layout.astro` wraps every page (Header, Footer, `ClientRouter`, global CSS, forced dark mode via `class="dark"` on `<html>`).
-- `src/pages/index.astro` is the home: Section (about + "Descargar CV" link), Proyects, Skills, Experience, Contact. Header nav links point to these sections by anchor (`/#about`, `/#proyects`, `/#skills`, `/#experience`).
-- Home sections (Section, Skills, Experience, Header) have their content hardcoded in the component markup.
-- Project detail pages (`src/pages/<project>.astro`) are data-driven: each composes shared components (`Carrousel`, `AboutProyect`, `BackyFront`, `MiAporte`, `Microservice`, `ProyectSkills`, …) fed from a `src/utils/content<Project>.ts` file.
-  - Each content file exports an image array for the carousel, the main project object, and a `contentPreview<Project>` (`IpreviewProyect`) used by the home card.
-  - Types live in `src/utils/interfaces.ts`: `Proyect`, `Microservice` (extends `Proyect` with architecture image, API gateway, and fixed `microsercie1..4` slots that `Microservice.astro` renders one by one), `Devops`, `IpreviewProyect`.
-- Adding a project = new `content<Project>.ts` + new page in `src/pages/` + a `<ContentProyectsPreview contentPreview=… moreInfo="/<route>">` entry in `src/components/Proyects.astro`.
-- Images are hosted on Cloudinary (URLs in the content files), not in `public/`.
-- Tailwind 4 has no JS config: custom animations `text-gradient` (section headings) and `background-shine` plus the `dark` variant are in `src/styles/global.css`.
+- Static output with the `@astrojs/vercel` adapter and Vercel Web Analytics enabled (`astro.config.mjs`). `site` is set there; canonical and Open Graph URLs depend on it.
+- `src/layouts/Layout.astro` provides only `<head>` (SEO, font, theme script) and `<body>`. Pages render their own header: the home through `Hero`, project pages through `CaseHero`. `Footer` is home-only.
+- `src/pages/index.astro` is the home: Hero, Proyects, Experience, Skills, Contact. Section anchors: `#proyectos`, `#experiencia`, `#herramientas`, `#contacto`.
+- Project pages (`src/pages/<project>.astro`) hold their own content and share `CaseHero`, `CaseRow`, `CaseNext` and `Pipeline`. `CaseNext` links the cases in a circle: Adoptree, Emax, YouDrive, Emacommerce, Adoptree.
+- Adding a project = new page in `src/pages/` + a card in `src/components/Proyects.astro` + repointing one `CaseNext`.
+- Images live in `src/assets/<project>/` and are rendered with `<Image>` (`widths` + `sizes`). `public/` only has `og.jpg`, the share image. The favicon is the GitHub profile picture, linked in `Layout.astro` on purpose.
+- Styles: Tailwind 4, no JS config. Color tokens (`bg-fondo`, `text-suave`…), breakpoints (`xs` = 460px, `md` = 900px) and spacing (`px-lado`, `py-seccion`) and shared utilities (`titulo`, `subtitulo`, `boton`, `fila`) are in `src/styles/global.css`. Tailwind only scans `src/` (`source("..")`); keep it that way, docs and agent skills in the repo contain class names.
+- Theme: tokens use `light-dark()` and follow `<meta name="color-scheme">`. It defaults to the system; `ThemeToggle.astro` stores an override in `localStorage['color-scheme']` only when it differs from the system. Use the `dark:` variant only for non-color differences.
 - `pnpm-workspace.yaml` has a `packageExtensions` fix for `@emnapi/runtime`; without it `astro check` crashes.
 
-Existing identifier spellings (`Proyect`, `microsercie`, `enviroment`, `tittle`) are used across types and components; keep them consistent rather than renaming piecemeal.
+Component names keep the existing spelling `Proyect` (`Proyects`, `ProyectCard`); stay consistent rather than renaming piecemeal.

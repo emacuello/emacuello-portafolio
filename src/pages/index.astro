@@ -1,27 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Section from '../components/Section.astro';
+import Hero from '../components/Hero.astro';
 import Proyects from '../components/Proyects.astro';
-import Skills from '../components/Skills.astro';
 import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
 import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+// Datos estructurados: relacionan el sitio con los perfiles de la misma persona
+const profile = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfilePage',
+	mainEntity: {
+		'@type': 'Person',
+		name: 'Emanuel Cuello',
+		alternateName: 'emacuello',
+		jobTitle: 'Full Stack Developer & SRE',
+		url: Astro.site,
+		sameAs: [
+			'https://github.com/emacuello',
+			'https://www.linkedin.com/in/vcuellojrs/',
+		],
+	},
+};
 ---
 
-<Layout title="Portafolio Emanuel Cuello">
+<Layout
+	title="Emanuel Cuello, Full Stack Developer y SRE"
+	description="Desarrollo aplicaciones y automatizo su despliegue en AWS."
+>
 	<main>
-		<Section />
+		<Hero />
 		<Proyects />
-		<Skills />
 		<Experience />
+		<Skills />
 		<Contact />
 	</main>
+	<Footer />
+	<script
+		is:inline
+		type="application/ld+json"
+		set:html={JSON.stringify(profile)}
+	/>
 </Layout>
-
-<style>
-	.link-card-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(24ch, 1fr));
-		gap: 2rem;
-		padding: 0;
-	}
-</style>

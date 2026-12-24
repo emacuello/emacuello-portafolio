@@ -1,0 +1,14 @@
+---
+interface Props {
+	title: string;
+	class?: string;
+}
+const { title, class: className = 'pb-8' } = Astro.props;
+---
+
+<div class:list={['fila border-t-2 border-raya pt-6', className]}>
+	<h3 class="text-[28px] leading-[1.15] font-[740] tracking-[-0.02em]">
+		{title}
+	</h3>
+	<p class="max-w-[60ch] text-[20px]"><slot /></p>
+</div>
