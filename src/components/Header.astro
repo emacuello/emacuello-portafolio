@@ -1,104 +1,57 @@
-<header
-	class="header sticky top-0 shadow-md bg-[#131313] flex items-center justify-between px-8 py-2"
->
-	<!-- logo -->
-	<div class="flex items-center space-x-4 w-6/12 md:w-3/12">
-		<a href="/" class="flex items-center">
-			<img
-				class="w-10 h-10 rounded-full hover:border-2 hover:border-[#7456FF]"
-				src="https://avatars.githubusercontent.com/u/84103575?v=4"
-				alt="Emacuello logo"
-			/>
-		</a>
-		<p
-			class="text-xl font-bold hidden hover:text-[#7456FF] cursor-default md:block"
-		>
-			<a href="/">Emacuello</a>
-		</p>
-	</div>
+---
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
-	<!-- navigation -->
-	<nav class="nav font-semibold text-lg hidden md:flex w-full md:w-auto">
-		<ul class="flex flex-col md:flex-row items-center">
-			<li
-				class="p-4 border-b-2 border-transparent hover:border-[#7456FF] hover:text-[#7456FF] duration-200 cursor-pointer"
-			>
-				<a href="/#about">Sobre mí</a>
-			</li>
-			<li
-				class="p-4 border-b-2 border-transparent hover:border-[#7456FF] hover:text-[#7456FF] duration-200 cursor-pointer"
-			>
-				<a href="/#proyects">Proyectos</a>
-			</li>
-			<li
-				class="p-4 border-b-2 border-transparent hover:border-[#7456FF] hover:text-[#7456FF] duration-200 cursor-pointer"
-			>
-				<a href="/#skills">Tecnologías</a>
-			</li>
-			<li
-				class="p-4 border-b-2 border-transparent hover:border-[#7456FF] hover:text-[#7456FF] duration-200 cursor-pointer"
-			>
-				<a href="/#experience">Experiencia</a>
-			</li>
-		</ul>
-	</nav>
+interface Props {
+	/** Menú del inicio; sin esto, el encabezado es el de un caso */
+	home?: boolean;
+}
+const { home = false } = Astro.props;
+const link = 'hidden py-3 md:block';
+---
 
-	<!-- buttons -->
-	<div class="w-6/12 md:w-3/12 flex justify-end">
-		<button
-			id="menu-button"
-			class="md:hidden p-0.5 font-bold border-2 border-[#7456FF] text-[#7456FF] rounded-md hover:bg-[#7456FF] hover:text-white duration-200 md:p-2"
-		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				fill="none"
-				viewBox="0 0 24 24"
-				stroke="currentColor"
-				class="w-6 h-6"
-			>
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					stroke-width="2"
-					d="M4 6h16M4 12h16m-7 6h7"></path>
-			</svg>
-		</button>
-		<a
-			href="https://contacto.emacuello.dev/"
-			class="hidden md:block p-0.5 font-bold border-2 border-[#7456FF] text-[#7456FF] rounded-md hover:bg-[#7456FF] hover:text-white duration-200 md:p-2"
-		>
-			Contáctame
-		</a>
-	</div>
-</header>
-<div
-	id="dropdown-menu"
-	class="hidden bg-[#131313] text-white space-y-2 p-4 text-center font-bold"
->
-	<a href="/#about" class="block">Sobre mí</a>
-	<a href="/#proyects" class="block">Proyectos</a>
-	<a href="/#skills" class="block">Tecnologías</a>
-	<a href="/#experience" class="block">Experiencia</a>
+<header class="flex min-h-23 items-center justify-between gap-6">
 	<a
-		href="https://contacto.emacuello.dev/"
-		class="bg-[#7456FF] w-full text-white p-2 rounded">Contáctame</a
+		href={home ? '#inicio' : '/'}
+		aria-label={home ? 'emacuello, inicio' : 'emacuello, volver al inicio'}
+		class="inline-flex min-h-11 items-center gap-3.5 text-[20px] font-bold [font-stretch:112%]"
 	>
-</div>
-<style>
-	.header {
-		z-index: 10;
+		<Logo />
+		<span class="hidden xs:inline">emacuello</span>
+	</a>
+	{
+		home ? (
+			<nav
+				aria-label="Principal"
+				class="flex items-center gap-2.5 text-[17px] font-medium md:gap-8"
+			>
+				<a href="#proyectos" class={link}>
+					Proyectos
+				</a>
+				<a href="#experiencia" class={link}>
+					Experiencia
+				</a>
+				<a href="#herramientas" class={link}>
+					Herramientas
+				</a>
+				<a
+					href="#contacto"
+					class="inline-flex min-h-11 items-center rounded-xl bg-menu px-5 text-white"
+				>
+					Contacto
+				</a>
+				<ThemeToggle />
+			</nav>
+		) : (
+			<div class="flex items-center gap-5">
+				<a
+					href="/#proyectos"
+					class="py-3 text-[17px] font-[550] underline underline-offset-[5px]"
+				>
+					Todos los proyectos
+				</a>
+				<ThemeToggle />
+			</div>
+		)
 	}
-	a {
-		transition: all 0.3s ease;
-	}
-</style>
-<script>
-	document.addEventListener('DOMContentLoaded', () => {
-		const menuButton = document.getElementById('menu-button');
-		const dropdownMenu = document.getElementById('dropdown-menu');
-
-		menuButton!.addEventListener('click', () => {
-			dropdownMenu!.classList.toggle('hidden');
-		});
-	});
-</script>
+</header>

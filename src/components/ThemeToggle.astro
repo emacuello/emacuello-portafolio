@@ -1,0 +1,66 @@
+<button
+	type="button"
+	id="tema"
+	class="inline-flex size-11 flex-none cursor-pointer items-center justify-center rounded-xl border-[1.5px] border-hilo"
+>
+	<span class="dark:hidden">
+		<svg
+			width="20"
+			height="20"
+			viewBox="0 0 20 20"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<path d="M17 11.8A7.3 7.3 0 1 1 8.2 3A5.8 5.8 0 0 0 17 11.8Z"></path>
+		</svg>
+		<span class="sr-only">Cambiar a modo oscuro</span>
+	</span>
+	<span class="hidden dark:inline">
+		<svg
+			width="20"
+			height="20"
+			viewBox="0 0 20 20"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			aria-hidden="true"
+		>
+			<circle cx="10" cy="10" r="3.6"></circle>
+			<path
+				d="M10 1.5V3M10 17V18.5M1.5 10H3M17 10H18.5M4 4L5 5M15 15L16 16M4 16L5 15M15 5L16 4"
+			></path>
+		</svg>
+		<span class="sr-only">Cambiar a modo claro</span>
+	</span>
+</button>
+
+<script>
+	const KEY = 'color-scheme';
+	const meta = document.querySelector<HTMLMetaElement>(
+		'meta[name="color-scheme"]',
+	)!;
+	const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
+	document.getElementById('tema')!.addEventListener('click', () => {
+		const system = systemDark.matches ? 'dark' : 'light';
+		const current = meta.content === 'light dark' ? system : meta.content;
+		const target = current === 'dark' ? 'light' : 'dark';
+		// Si coincide con el sistema se borra la elección y se vuelve a seguirlo
+		meta.content = target === system ? 'light dark' : target;
+		try {
+			if (target === system) localStorage.removeItem(KEY);
+			else localStorage.setItem(KEY, target);
+		} catch {
+			// Sin almacenamiento, el tema vale solo para esta página
+		}
+	});
+
+	addEventListener('storage', (e) => {
+		if (e.key === KEY || e.key === null)
+			meta.content = e.newValue ?? 'light dark';
+	});
+</script>

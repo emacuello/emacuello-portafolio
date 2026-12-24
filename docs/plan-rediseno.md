@@ -42,14 +42,15 @@ Se mantiene Astro estático, Tailwind 4, Vercel con analíticas, y las rutas act
 
 ### Tema
 
-- `data-tema="claro|oscuro"` en `<html>`, en lugar de `class="dark"`.
-- Script inline en `<head>`, antes de pintar: lee `localStorage.tema` y, si no hay, `prefers-color-scheme`. Evita el destello.
-- El botón cambia el atributo, guarda la elección y actualiza su `aria-label`.
+- Los colores usan `light-dark()` y siguen a `<meta name="color-scheme">`, en lugar de `class="dark"`. Sin JavaScript, el sitio sigue al sistema.
+- Script inline en `<head>`, antes de pintar: aplica `localStorage['color-scheme']` si existe. Evita el destello.
+- El botón guarda la elección solo si difiere del sistema; si coincide, la borra y vuelve a seguirlo.
+- La variante `dark:` de Tailwind queda para lo que no es color: íconos, avatares y degradados de la luz.
 - Se quita `ClientRouter`. Lo reemplaza `@view-transition { navigation: auto }` en CSS: mismo efecto, sin JS, y sin tener que reaplicar el tema en cada navegación. Donde no hay soporte, la navegación es normal.
 
 ### Tokens en `src/styles/global.css`
 
-Las variables del canvas se copian con sus nombres y se exponen a Tailwind con `@theme inline`.
+Las variables del canvas pasan a `@theme` como `--color-*` (`bg-fondo`, `text-suave`). Los cortes del diseño son `xs` (460 px) y `md` (900 px).
 
 | Token | Claro (Día) | Oscuro (Noche) |
 |---|---|---|
@@ -127,10 +128,10 @@ Rama `rediseno`, un commit por fase como mínimo y un solo merge al final, para 
 - [x] Fuente e imágenes del canvas en `src/assets/`, con checksum verificado.
 
 ### Fase 1. Base
-- [ ] Tokens, tipografía, foco visible y `prefers-reduced-motion` en `global.css`; quitar las animaciones viejas.
-- [ ] `Layout.astro`: `lang="es"`, descripción por página, canonical, Open Graph, `theme-color` y script de tema. Definir `site` en `astro.config.mjs`.
-- [ ] `Logo`, `ThemeToggle`, `Header` y `Footer`.
-- [ ] Favicon con el logo "ec" sobre azul.
+- [x] Tokens, tipografía, foco visible y `prefers-reduced-motion` en `global.css`; quitar las animaciones viejas.
+- [x] `Layout.astro`: `lang="es"`, descripción por página, canonical, Open Graph y script de tema. Definir `site` en `astro.config.mjs`.
+- [x] `Logo`, `ThemeToggle`, `Header` y `Footer`.
+- [x] Favicon con el logo "ec" sobre azul.
 
 **Listo cuando:** el tema cambia, persiste al recargar y al navegar, y no hay destello.
 

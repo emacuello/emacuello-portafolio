@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import Proyects from '../components/Proyects.astro';
 import Skills from '../components/Skills.astro';
@@ -7,7 +9,11 @@ import Experience from '../components/Experience.astro';
 import Contact from '../components/Contact.astro';
 ---
 
-<Layout title="Portafolio Emanuel Cuello">
+<Layout
+	title="Emanuel Cuello, Full Stack Developer y SRE"
+	description="Desarrollo aplicaciones y automatizo su despliegue en AWS."
+>
+	<div class="px-[max(4vw,20px)]"><Header home /></div>
 	<main>
 		<Section />
 		<Proyects />
@@ -15,6 +21,7 @@ import Contact from '../components/Contact.astro';
 		<Experience />
 		<Contact />
 	</main>
+	<Footer />
 </Layout>
 
 <style>

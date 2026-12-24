@@ -1,11 +1,13 @@
-<div
-	class="flex items-center justify-center h-16 pt-5 pb-0 mb-0 mt-5 cursor-default"
+---
+import Logo from './Logo.astro';
+---
+
+<footer
+	class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 bg-tinta px-[max(4vw,20px)] py-7 text-[16px] text-white"
 >
-	<p class="text-white">Hecho con ❤️ por Emanuel</p>
-	<a
-		href="https://github.com/emacuello"
-		target="_blank"
-		class="ml-2 text-white hove:text-[#7456FF]">emacuello © 2024</a
+	<Logo label="emacuello" />
+	<span>© {new Date().getFullYear()} Emanuel Cuello</span>
+	<a href="https://github.com/emacuello/emacuello-portafolio" class="underline"
+		>Hecho con Astro, código en GitHub</a
 	>
-	<p class="ml-2 text-white">Portafolio Web hecho en Astro</p>
-</div>
+</footer>

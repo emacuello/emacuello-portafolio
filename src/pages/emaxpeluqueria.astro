@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
 import Contact from '../components/Contact.astro';
 import Carrousel from '../components/Carrousel.astro';
 import { EmaxPeluImgs, EmaxPelu } from '../utils/contentEmaxPelu';
@@ -9,7 +10,11 @@ import ProyectSkills from '../components/ProyectSkills.astro';
 import Microservice from '../components/Microservice.astro';
 ---
 
-<Layout title="EmaxPeluqueria">
+<Layout
+	title="Emax Peluquería, caso de Emanuel Cuello"
+	description="Turnos y tienda online para una peluquería, con panel propio para cada cliente."
+>
+	<div class="px-[max(4vw,20px)]"><Header /></div>
 	<h1
 		class="text-4xl font-extrabold leading-tight lg:text-6xl cursor-default text-center animate-text-gradient bg-linear-to-r from-[#b2a8fd] via-[#8678f9] to-[#c7d2fe] bg-[200%_auto] bg-clip-text text-transparent pt-2 pb-5 mb-5"
 	>
