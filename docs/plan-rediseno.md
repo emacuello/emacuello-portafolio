@@ -165,9 +165,9 @@ Salen de estas páginas, porque el canvas no los incluye: diagramas entidad-rela
 **Listo cuando:** coinciden con la página "Proyectos" del canvas en ambos temas.
 
 ### Fase 5. Limpieza
-- [ ] Borrar los archivos de la sección 4 y buscar referencias a ellos.
-- [ ] Actualizar `CLAUDE.md` y `AGENTS.md`, que describen la arquitectura vieja, y reemplazar el `README.md` de plantilla.
-- [ ] Imagen al compartir de 1200×630 a partir de "Vista previa al compartir".
+- [x] Borrar los archivos de la sección 4 y buscar referencias a ellos.
+- [x] Actualizar `CLAUDE.md` y `AGENTS.md`, que describen la arquitectura vieja, y reemplazar el `README.md` de plantilla.
+- [x] Imagen al compartir de 1200×630 a partir de "Vista previa al compartir".
 
 **Listo cuando:** `git grep` no encuentra `7456FF`, `Carrousel` ni `ClientRouter` fuera de este plan.
 
