@@ -1,33 +1,171 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Contact from '../components/Contact.astro';
-import Carrousel from '../components/Carrousel.astro';
-import {
-	adoptreeImgs,
-	adoptreeContent,
-	adoptreeDevops,
-} from '../utils/contentAdoptree';
-import AboutProyect from '../components/AboutProyect.astro';
-import BackyFront from '../components/BackyFront.astro';
-import ProyectSkills from '../components/ProyectSkills.astro';
-import MiAporte from '../components/MiAporte.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseRow from '../components/CaseRow.astro';
+import CaseNext from '../components/CaseNext.astro';
+import avatar from '../assets/avatar/adoptree.webp';
+import inicio from '../assets/adoptree/inicio.jpg';
+import issue from '../assets/adoptree/issue.jpg';
+import nodeExporter from '../assets/adoptree/node-exporter.jpg';
+import requests from '../assets/adoptree/requests.jpg';
+
+const naranja = 'bg-[#ff8a1f] text-tinta';
+const entorno =
+	'flex flex-col gap-5 rounded-3xl p-[clamp(24px,3vw,40px)]';
+const entornoTitulo =
+	'text-[30px] leading-[1.1] font-[740] tracking-[-0.02em]';
+const panel = {
+	widths: [480, 800, 1299],
+	sizes: '(max-width: 900px) 92vw, 46vw',
+	class: 'w-full rounded-[14px]',
+};
 ---
 
 <Layout
 	title="Adoptree, caso de Emanuel Cuello"
 	description="Una plataforma para adoptar un árbol cítrico por una cuota anual y recibir parte de la cosecha en casa."
 >
-	<div class="px-[max(4vw,20px)]"><Header /></div>
-	<h1
-		class="text-4xl font-extrabold leading-tight lg:text-6xl cursor-default text-center animate-text-gradient bg-linear-to-r from-[#b2a8fd] via-[#8678f9] to-[#c7d2fe] bg-[200%_auto] bg-clip-text text-transparent pt-2 pb-5 mb-5"
-	>
-		Adoptree
-	</h1>
-	<Carrousel imgUrl={adoptreeImgs} />
-	<AboutProyect aboutProyect={adoptreeContent} />
-	<BackyFront aboutProyect={adoptreeContent} />
-	<MiAporte aboutProyect={adoptreeContent} devops={adoptreeDevops} />
-	<ProyectSkills aboutProyect={adoptreeContent} />
-	<Contact />
+	<main>
+		<CaseHero
+			title="Adoptree"
+			titleClass="text-[clamp(60px,18.6vw,300px)] leading-[0.88]"
+			lead="Una plataforma para adoptar un árbol cítrico por una cuota anual y recibir parte de la cosecha en casa."
+			appHref="https://adoptree.emacuello.dev/"
+			buttonClass={naranja}
+			facts={{
+				Rol: 'Único DevOps',
+				Contexto: 'Igrowker Training',
+				Fecha: 'Octubre de 2024',
+			}}
+			repo="https://github.com/emacuello/i003-adoptree-front"
+			class="bg-[linear-gradient(#02272d,#10484c_46%,#2f7070)] text-white [--color-hilo:rgb(255_255_255/0.45)]"
+		>
+			<Image
+				src={avatar}
+				alt="Avatar de Emanuel con campera verde"
+				widths={[400, 660, 940]}
+				sizes="(max-width: 900px) 92vw, min(660px, 46vw)"
+				class="w-full"
+				priority
+			/>
+		</CaseHero>
+
+		<section class="bg-[#ff8a1f] px-[max(4vw,20px)] py-[clamp(20px,4vw,56px)]">
+			<Image
+				src={inicio}
+				alt="Página de inicio de Adoptree"
+				widths={[480, 800, 1376]}
+				sizes="92vw"
+				class="aspect-[1376/750] w-full rounded-[18px] object-cover object-top"
+			/>
+		</section>
+
+		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+			<div
+				class="grid items-center gap-x-14 gap-y-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+			>
+				<div class="flex flex-col gap-5">
+					<h2 class="subtitulo">
+						Los errores llegan solos a quien los puede arreglar
+					</h2>
+					<p class="max-w-[42ch] text-[20px]">
+						Las pipelines corren en los dos repositorios con GitHub Actions. Si
+						build, lint o tests fallan, se abre un issue con el enlace al error
+						y se asigna al autor del cambio.
+					</p>
+				</div>
+				<Image
+					src={issue}
+					alt="Issue creado automáticamente en GitHub: Lint Failed in i003-adoptree-front"
+					widths={[480, 886]}
+					sizes="(max-width: 900px) 92vw, 52vw"
+					class="w-full rounded-2xl"
+				/>
+			</div>
+			<div class="mt-[clamp(48px,6vw,88px)]">
+				<CaseRow title="Con cada push">
+					Build y lint en paralelo, en cualquier rama.
+				</CaseRow>
+				<CaseRow title="Con cada pull request">
+					Tests unitarios en el backend y una preview navegable en el frontend.
+					El resultado queda comentado en la PR.
+				</CaseRow>
+				<CaseRow title="Al hacer merge a main" class="">
+					El backend se empaqueta con Docker, se sube a Docker Hub y se
+					actualiza por SSH con Docker Compose. El frontend se publica en
+					Vercel.
+				</CaseRow>
+			</div>
+		</section>
+
+		<section class="px-[max(4vw,20px)] pb-[clamp(64px,8vw,120px)]">
+			<h2 class="subtitulo mb-10">Dos entornos separados</h2>
+			<div class="grid gap-6 md:grid-cols-2">
+				<div class:list={[entorno, 'bg-menta']}>
+					<h3 class={entornoTitulo}>Desarrollo</h3>
+					<p>
+						<strong>Frontend en Netlify.</strong> Permite ver cada cambio en vivo
+						antes del merge.
+					</p>
+					<p>
+						<strong>Backend en Render.</strong> Un deploy hook toma la imagen nueva
+						de Docker Hub.
+					</p>
+				</div>
+				<div class:list={[entorno, 'bg-[#0d3f43] text-white']}>
+					<h3 class={entornoTitulo}>Producción</h3>
+					<p>
+						<strong>Frontend en Vercel.</strong> Con analíticas de visitas y tráfico.
+					</p>
+					<p>
+						<strong>Backend en Oracle Cloud.</strong> Una máquina virtual con Docker
+						Compose, Nginx y todo el monitoreo.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section
+			class="bg-banda px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)] text-white"
+		>
+			<div class="fila mb-11 items-end">
+				<h2 class="subtitulo">Monitoreo</h2>
+				<p class="max-w-[58ch] text-[20px]">
+					Todo se ve en Grafana: Node Exporter mide el servidor, cAdvisor los
+					contenedores, Prometheus las requests de la API, y Loki junta los
+					logs.
+				</p>
+			</div>
+			<div class="grid gap-6 md:grid-cols-2">
+				<figure>
+					<Image
+						src={nodeExporter}
+						alt="Dashboard de Node Exporter con CPU y memoria"
+						{...panel}
+					/>
+					<figcaption class="mt-3.5 text-[#c5d6d8]">
+						Estado del servidor, con uso de CPU y memoria
+					</figcaption>
+				</figure>
+				<figure>
+					<Image
+						src={requests}
+						alt="Dashboard con requests por ruta de la API de Adoptree"
+						{...panel}
+					/>
+					<figcaption class="mt-3.5 text-[#c5d6d8]">
+						Requests por ruta de la API de Adoptree
+					</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<CaseNext
+			title="Emax Peluquería"
+			href="/emaxpeluqueria"
+			class="bg-[#10484c]"
+			buttonClass={naranja}
+		/>
+	</main>
 </Layout>

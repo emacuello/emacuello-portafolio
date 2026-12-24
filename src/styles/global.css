@@ -104,6 +104,14 @@
 	letter-spacing: -0.035em;
 }
 
+@utility subtitulo {
+	font-size: clamp(36px, 4.2vw, 60px);
+	line-height: 1.02;
+	font-weight: 780;
+	font-stretch: 110%;
+	letter-spacing: -0.035em;
+}
+
 @utility boton {
 	display: inline-flex;
 	align-items: center;

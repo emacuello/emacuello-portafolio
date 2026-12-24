@@ -146,9 +146,9 @@ Dos ajustes sobre el canvas: entre 900 y 1435 px el avatar se achica para que lo
 **Listo cuando:** coincide con "Inicio" e "Inicio en el celular" en ambos temas.
 
 ### Fase 3. Caso Adoptree
-- [ ] `CaseHero`, `CaseRow` y `CaseNext`, que después usan los otros casos.
-- [ ] Captura sobre naranja, CI/CD, dos entornos y monitoreo.
-- [ ] "Todos los proyectos" enlaza a `/#proyectos`.
+- [x] `CaseHero`, `CaseRow` y `CaseNext`, que después usan los otros casos.
+- [x] Captura sobre naranja, CI/CD, dos entornos y monitoreo.
+- [x] "Todos los proyectos" enlaza a `/#proyectos`.
 
 Salen de la página, porque el canvas no los incluye: el diagrama entidad-relación, el carrusel, los logos de tecnologías y los paneles de Loki, cAdvisor y Vercel Analytics.
 
