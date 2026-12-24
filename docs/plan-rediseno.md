@@ -187,6 +187,7 @@ Con las skills `astro`, `accessibility`, `seo` y `tailwind-css-patterns`.
 - [x] Enlace "Saltar al contenido" para teclado.
 - [x] Tamaños del avatar ajustados a celulares.
 - [x] Datos estructurados de persona en el inicio.
+- [x] Página 404 propia (no está en el canvas): los anteojos del logo enfocan un 404 borroso.
 
 ### Fase 8. Salida
 - [ ] Preview de Vercel revisada por vos, incluido el enlace de LinkedIn.
@@ -205,4 +206,4 @@ Con las skills `astro`, `accessibility`, `seo` y `tailwind-css-patterns`.
 ## 7. Fuera de alcance
 
 - Subir la portada de LinkedIn, el banner de GitHub y la foto de perfil: se exportan del canvas y los cargás vos.
-- `contacto.emacuello.dev`, blog, versión en inglés, CMS y página 404.
+- `contacto.emacuello.dev`, blog, versión en inglés y CMS.
