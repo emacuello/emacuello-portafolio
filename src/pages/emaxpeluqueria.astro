@@ -1,29 +1,192 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Contact from '../components/Contact.astro';
-import Carrousel from '../components/Carrousel.astro';
-import { EmaxPeluImgs, EmaxPelu } from '../utils/contentEmaxPelu';
-import AboutProyect from '../components/AboutProyect.astro';
-import BackyFront from '../components/BackyFront.astro';
-import ProyectSkills from '../components/ProyectSkills.astro';
-import Microservice from '../components/Microservice.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseNext from '../components/CaseNext.astro';
+import avatar from '../assets/avatar/emax.webp';
+import tienda from '../assets/emax/tienda.jpg';
+import panel from '../assets/emax/panel.jpg';
+import email from '../assets/emax/email.jpg';
+
+const lila = 'bg-[#e3b4f5] text-[#1c0a24]';
+const lado =
+	'grid items-center gap-x-14 gap-y-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]';
+
+// Diagrama de servicios
+const nodo = 'rounded-2xl px-[22px] py-[18px]';
+const nodoTitulo = 'block text-[21px] leading-[1.25]';
+const nodoTexto = 'mt-1 block text-[17px] leading-[1.4]';
+const etiqueta =
+	'absolute top-1/2 left-1/2 -translate-1/2 rounded-lg bg-[#b36bd6] px-2.5 py-0.5 text-[16px] leading-[1.5] font-[680] text-tinta';
+const servicios = [
+	{
+		via: 'HTTP',
+		nombre: 'Usuarios y turnos',
+		detalle: 'Express y PostgreSQL. Vercel y Railway',
+	},
+	{
+		via: 'Redis',
+		nombre: 'Productos',
+		detalle: 'NestJS y MongoDB. Render y Atlas',
+	},
+	{
+		via: 'Redis',
+		nombre: 'Emails',
+		detalle: 'NestJS y Nodemailer. AWS EC2',
+	},
+];
 ---
 
 <Layout
 	title="Emax Peluquería, caso de Emanuel Cuello"
 	description="Turnos y tienda online para una peluquería, con panel propio para cada cliente."
 >
-	<div class="px-[max(4vw,20px)]"><Header /></div>
-	<h1
-		class="text-4xl font-extrabold leading-tight lg:text-6xl cursor-default text-center animate-text-gradient bg-linear-to-r from-[#b2a8fd] via-[#8678f9] to-[#c7d2fe] bg-[200%_auto] bg-clip-text text-transparent pt-2 pb-5 mb-5"
-	>
-		EmaxPeluqueria
-	</h1>
-	<Carrousel imgUrl={EmaxPeluImgs} />
-	<AboutProyect aboutProyect={EmaxPelu} />
-	<BackyFront aboutProyect={EmaxPelu} />
-	<Microservice aboutProyect={EmaxPelu} />
-	<ProyectSkills aboutProyect={EmaxPelu} />
-	<Contact />
+	<main>
+		<CaseHero
+			title="Emax Peluquería"
+			titleClass="text-[clamp(44px,10.8vw,172px)] leading-[0.9]"
+			lead="Turnos y tienda online para una peluquería, con panel propio para cada cliente."
+			appHref="https://emaxpeluqueria.vercel.app/"
+			buttonClass={lila}
+			facts={{
+				Rol: 'Todo el desarrollo',
+				Contexto: 'Henry, módulo 3',
+				Fecha: 'Abril de 2024',
+			}}
+			repo="https://github.com/emacuello/emaxpeluqueria"
+			class="bg-[radial-gradient(ellipse_max(42vw,240px)_max(36vw,220px)_at_50%_calc(100%-max(24vw,180px)),#9a4fc4_0%,#6a2c8a_32%,#3d1650_62%,#1c0a24_100%)] text-white [--color-hilo:rgb(255_255_255/0.45)]"
+		>
+			<Image
+				src={avatar}
+				alt="Avatar de Emanuel con luz violeta"
+				widths={[400, 660, 940]}
+				sizes="(max-width: 900px) 92vw, min(660px, 46vw)"
+				class="w-full"
+				priority
+			/>
+		</CaseHero>
+
+		<section class="bg-[#e3b4f5] px-[max(4vw,20px)] py-[clamp(20px,4vw,56px)]">
+			<Image
+				src={tienda}
+				alt="Tienda de Emax Peluquería con productos y carrito"
+				widths={[480, 800, 1300]}
+				sizes="92vw"
+				class="w-full rounded-[18px]"
+			/>
+		</section>
+
+		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+			<div class={lado}>
+				<div class="flex flex-col gap-5">
+					<h2 class="subtitulo">
+						Nació porque no encontraba peluquería en mi zona
+					</h2>
+					<p class="max-w-[42ch] text-[20px]">
+						Buscaba dónde cortarme el pelo y no había ninguna cerca que
+						apareciera en internet. De ahí salió la idea: sacar turno, comprar
+						productos y ver todo desde una cuenta.
+					</p>
+				</div>
+				<Image
+					src={panel}
+					alt="Panel de usuario con perfil, pagos, seguridad y turnos"
+					widths={[480, 800, 1316]}
+					sizes="(max-width: 900px) 92vw, 52vw"
+					class="w-full rounded-2xl"
+				/>
+			</div>
+		</section>
+
+		<section
+			class="bg-[#2a0f33] px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)] text-white"
+		>
+			<h2 class="subtitulo">Cinco servicios, una sola entrada</h2>
+			<p class="mt-[18px] mb-[52px] max-w-[66ch] text-[20px]">
+				El frontend solo habla con el gateway. Él valida los datos, cobra con
+				Stripe, limita las peticiones y reparte el trabajo por HTTP o por
+				eventos en Redis.
+			</p>
+			<div
+				class="grid items-center md:grid-cols-[minmax(0,3fr)_40px_minmax(0,4fr)_minmax(0,7fr)]"
+			>
+				<div class:list={[nodo, 'bg-[#4a2159]']}>
+					<strong class={nodoTitulo}>Cliente</strong>
+					<span class={nodoTexto}>React y Vite<br />Vercel</span>
+				</div>
+				<span
+					class="h-7 w-[3px] justify-self-center bg-[#b36bd6] md:h-[3px] md:w-full"
+				></span>
+				<div class:list={[nodo, lila]}>
+					<strong class={nodoTitulo}>API gateway</strong>
+					<span class={nodoTexto}
+						>NestJS y PostgreSQL<br />Vercel y Supabase</span
+					>
+				</div>
+				<div class="mt-3.5 md:mt-0">
+					<div class="relative grid auto-rows-fr gap-3.5">
+						<span
+							class="absolute -top-3.5 bottom-[14.5%] left-0 w-[3px] bg-[#b36bd6] md:top-[14.5%]"
+						></span>
+						{
+							servicios.map(({ via, nombre, detalle }) => (
+								<div class="grid grid-cols-[84px_minmax(0,1fr)] items-center md:grid-cols-[120px_minmax(0,1fr)]">
+									<span class="relative h-[3px] bg-[#b36bd6]">
+										<span class={etiqueta}>{via}</span>
+									</span>
+									<div class:list={[nodo, 'bg-[#4a2159]']}>
+										<strong class={nodoTitulo}>{nombre}</strong>
+										<span class={nodoTexto}>{detalle}</span>
+									</div>
+								</div>
+							))
+						}
+					</div>
+					<div class="pl-[84px] md:pl-[120px]">
+						<div class="relative ml-12 h-[52px] w-[3px] bg-[#b36bd6]">
+							<span class={etiqueta}>HTTP</span>
+						</div>
+						<div class:list={[nodo, 'bg-[#4a2159]']}>
+							<strong class={nodoTitulo}>Tokens de acceso</strong>
+							<span class={nodoTexto}>Express. Vercel. Solo lo usa Emails</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+			<div class={lado}>
+				<Image
+					src={email}
+					alt="Email de confirmación de compra de Emax Peluquería"
+					widths={[480, 914]}
+					sizes="(max-width: 900px) 92vw, 37vw"
+					class="w-full rounded-2xl"
+				/>
+				<div class="flex flex-col gap-5">
+					<h2 class="subtitulo">
+						Un servicio aparte para no gastar 2 GB de RAM
+					</h2>
+					<p class="max-w-[46ch] text-[20px]">
+						Para enviar emails hacía falta la librería googleapis, que dentro de
+						NestJS consumía más de 2 GB al arrancar. En mi máquina andaba, pero
+						en Docker o en EC2 no se podía construir.
+					</p>
+					<p class="max-w-[46ch] text-[20px]">
+						Moví la generación de tokens a un servicio aparte, liviano, en
+						Express. El de emails le pide el token por HTTP y ya entra en la
+						instancia.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<CaseNext
+			title="YouDrive"
+			href="/youdrive"
+			class="bg-[#4a2159]"
+			buttonClass={lila}
+		/>
+	</main>
 </Layout>

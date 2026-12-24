@@ -155,10 +155,10 @@ Salen de la página, porque el canvas no los incluye: el diagrama entidad-relaci
 **Listo cuando:** coincide con "Adoptree" en ambos temas.
 
 ### Fase 4. Emax, YouDrive y Emacommerce
-- [ ] **Emax Peluquería:** tienda sobre lila, origen del proyecto, diagrama "Cinco servicios, una sola entrada" y el servicio de tokens separado. El diagrama se apila en el celular.
-- [ ] **YouDrive:** auto con sombra en la portada, dos capturas, "Mi parte en el equipo" y los filtros de publicación en cuatro pasos.
-- [ ] **Emacommerce:** Swagger sobre celeste, endpoints por grupo, acceso según el rol y publicación en Docker Hub.
-- [ ] "Siguiente proyecto" en círculo: Adoptree, Emax, YouDrive, Emacommerce, Adoptree.
+- [x] **Emax Peluquería:** tienda sobre lila, origen del proyecto, diagrama "Cinco servicios, una sola entrada" y el servicio de tokens separado. El diagrama se apila en el celular.
+- [x] **YouDrive:** auto con sombra en la portada, dos capturas, "Mi parte en el equipo" y los filtros de publicación en cuatro pasos.
+- [x] **Emacommerce:** Swagger sobre celeste, endpoints por grupo, acceso según el rol y publicación en Docker Hub.
+- [x] "Siguiente proyecto" en círculo: Adoptree, Emax, YouDrive, Emacommerce, Adoptree.
 
 Salen de estas páginas, porque el canvas no los incluye: diagramas entidad-relación, logos de tecnologías, la captura del chat de YouDrive y los enlaces a los repositorios de cada microservicio de Emax (queda el principal).
 

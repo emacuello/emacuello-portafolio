@@ -1,27 +1,200 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Contact from '../components/Contact.astro';
-import Carrousel from '../components/Carrousel.astro';
-import { EmacomerceImgs, emacommerce } from '../utils/contentEmacommerce';
-import AboutProyect from '../components/AboutProyect.astro';
-import BackyFront from '../components/BackyFront.astro';
-import ProyectSkills from '../components/ProyectSkills.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseNext from '../components/CaseNext.astro';
+import Pipeline from '../components/Pipeline.astro';
+import avatar from '../assets/avatar/azul.webp';
+import swagger from '../assets/emacommerce/swagger.jpg';
+import respuesta from '../assets/emacommerce/respuesta.jpg';
+
+const blanco = 'bg-white text-tinta';
+const metodos = {
+	GET: 'bg-azul',
+	POST: 'bg-[#0b7a4b]',
+	PUT: 'bg-[#8a5a00]',
+	DELETE: 'bg-[#b3261e]',
+};
+const grupos: {
+	nombre: string;
+	nota: string;
+	endpoints: [keyof typeof metodos, string][];
+}[] = [
+	{
+		nombre: 'Productos',
+		nota: 'Con paginación',
+		endpoints: [
+			['GET', '/products'],
+			['GET', '/products/{id}'],
+			['POST', '/products'],
+			['PUT', '/products/{id}'],
+			['DELETE', '/products/{id}'],
+		],
+	},
+	{
+		nombre: 'Órdenes',
+		nota: 'Con token',
+		endpoints: [
+			['POST', '/orders'],
+			['GET', '/orders'],
+			['GET', '/orders/{id}'],
+		],
+	},
+	{
+		nombre: 'Usuarios',
+		nota: 'Con token',
+		endpoints: [
+			['GET', '/users'],
+			['GET', '/users/{id}'],
+			['PUT', '/users/{id}'],
+			['DELETE', '/users/{id}'],
+		],
+	},
+	{
+		nombre: 'Acceso',
+		nota: 'Registro e ingreso',
+		endpoints: [
+			['POST', '/auth/signup'],
+			['POST', '/auth/signin'],
+		],
+	},
+	{
+		nombre: 'Archivos',
+		nota: 'Imágenes en Cloudinary',
+		endpoints: [['POST', '/files/uploadImages/{id}']],
+	},
+];
 ---
 
 <Layout
 	title="Emacommerce, caso de Emanuel Cuello"
 	description="La API de un ecommerce de tecnología: productos, órdenes, usuarios e imágenes."
 >
-	<div class="px-[max(4vw,20px)]"><Header /></div>
-	<h1
-		class="text-4xl font-extrabold leading-tight lg:text-6xl cursor-default text-center animate-text-gradient bg-linear-to-r from-[#b2a8fd] via-[#8678f9] to-[#c7d2fe] bg-[200%_auto] bg-clip-text text-transparent pt-2 pb-5 mb-5"
-	>
-		Emacommerce
-	</h1>
-	<Carrousel imgUrl={EmacomerceImgs} />
-	<AboutProyect aboutProyect={emacommerce} />
-	<BackyFront aboutProyect={emacommerce} />
-	<ProyectSkills aboutProyect={emacommerce} />
-	<Contact />
+	<main>
+		<CaseHero
+			title="Emacommerce"
+			titleClass="text-[clamp(34px,min(11.5vw,12.8vw-5px),186px)] leading-[0.9]"
+			lead="La API de un ecommerce de tecnología: productos, órdenes, usuarios e imágenes."
+			appHref="https://emacommerce.vercel.app/api"
+			appLabel="Ver la documentación"
+			buttonClass={blanco}
+			facts={{
+				Rol: 'Todo el desarrollo',
+				Contexto: 'Henry, módulo 4',
+				Fecha: 'Mayo de 2024',
+			}}
+			repo="https://github.com/emacuello/emacommerce"
+			class="bg-azul text-white [--color-hilo:rgb(255_255_255/0.45)]"
+		>
+			<Image
+				src={avatar}
+				alt="Avatar de Emanuel sobre azul"
+				widths={[400, 660, 992]}
+				sizes="(max-width: 900px) 92vw, min(660px, 46vw)"
+				class="w-full"
+				priority
+			/>
+		</CaseHero>
+
+		<section class="bg-[#a9cef5] px-[max(4vw,20px)] py-[clamp(20px,4vw,56px)]">
+			<Image
+				src={swagger}
+				alt="Documentación de la API en Swagger"
+				widths={[480, 800, 1374]}
+				sizes="92vw"
+				class="w-full rounded-[18px]"
+			/>
+		</section>
+
+		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+			<h2 class="subtitulo">Todo se puede probar desde el navegador</h2>
+			<p class="mt-[18px] mb-11 max-w-[66ch] text-[20px]">
+				Cada endpoint está documentado en Swagger, con sus datos de entrada y
+				respuesta. Estos son los principales.
+			</p>
+			{
+				grupos.map(({ nombre, nota, endpoints }) => (
+					<div class="fila border-t-2 border-raya pt-6 pb-7">
+						<div>
+							<h3 class="text-[28px] leading-[1.15] font-[740] tracking-[-0.02em]">
+								{nombre}
+							</h3>
+							<p class="mt-1 text-suave">{nota}</p>
+						</div>
+						<ul
+							role="list"
+							class="flex flex-wrap content-start gap-2.5"
+						>
+							{endpoints.map(([metodo, ruta]) => (
+								<li class="inline-flex items-center gap-2.5 rounded-[10px] bg-panel py-1.5 pr-3.5 pl-1.5 text-[17px]">
+									<strong
+										class:list={[
+											'rounded-md px-[9px] py-[3px] text-[14px] leading-[1.5] text-white',
+											metodos[metodo],
+										]}
+									>
+										{metodo}
+									</strong>
+									{ruta}
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</section>
+
+		<section
+			class="bg-tinta px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)] text-white"
+		>
+			<div
+				class="grid items-center gap-x-14 gap-y-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+			>
+				<div class="flex flex-col gap-5">
+					<h2 class="subtitulo">Acceso según el rol</h2>
+					<p class="max-w-[42ch] text-[20px]">
+						Las contraseñas se guardan cifradas con Bcrypt y cada ingreso
+						devuelve un JWT. La API verifica el rol antes de responder.
+					</p>
+					<p class="max-w-[42ch] text-[20px]">
+						Los datos viven en PostgreSQL, con TypeORM: usuarios, órdenes,
+						detalles, productos y categorías.
+					</p>
+				</div>
+				<Image
+					src={respuesta}
+					alt="Respuesta real de la API con productos en JSON"
+					widths={[480, 973]}
+					sizes="(max-width: 900px) 92vw, 52vw"
+					class="w-full rounded-2xl"
+				/>
+			</div>
+		</section>
+
+		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+			<h2 class="subtitulo mb-11">Del push a la imagen, sin pasos a mano</h2>
+			<Pipeline
+				large
+				steps={[
+					'Push a la rama principal',
+					'GitHub Actions construye',
+					'Imagen de Docker',
+					'Publicada en Docker Hub',
+				]}
+				step="bg-panel"
+				last="bg-azul text-white"
+			/>
+			<p class="mt-5 max-w-[70ch]">
+				La app corre completa en local con Docker Compose. La versión pública
+				está en Vercel, con la base de datos en Neon.
+			</p>
+		</section>
+
+		<CaseNext
+			title="Adoptree"
+			href="/adoptree"
+			class="bg-azul"
+			buttonClass={blanco}
+		/>
+	</main>
 </Layout>
