@@ -16,10 +16,10 @@ No tests or formatter. CI (`.github/workflows/ci.yml`) runs `pnpm build` on PRs 
 - Static output with the `@astrojs/vercel` adapter and Vercel Web Analytics enabled (`astro.config.mjs`). `site` is set there; canonical and Open Graph URLs depend on it.
 - `src/layouts/Layout.astro` provides only `<head>` (SEO, font, theme script) and `<body>`. Pages render their own header: the home through `Hero`, project pages through `CaseHero`. `Footer` is home-only.
 - `src/pages/index.astro` is the home: Hero, Proyects, Experience, Skills, Contact. Section anchors: `#proyectos`, `#experiencia`, `#herramientas`, `#contacto`.
-- Project pages (`src/pages/<project>.astro`) hold their own content in the markup and share `CaseHero`, `CaseRow`, `CaseNext` and `Pipeline`. `CaseNext` links the cases in a circle: Adoptree, Emax, YouDrive, Emacommerce, Adoptree.
+- Project pages (`src/pages/<project>.astro`) hold their own content and share `CaseHero`, `CaseRow`, `CaseNext` and `Pipeline`. `CaseNext` links the cases in a circle: Adoptree, Emax, YouDrive, Emacommerce, Adoptree.
 - Adding a project = new page in `src/pages/` + a card in `src/components/Proyects.astro` + repointing one `CaseNext`.
 - Images live in `src/assets/<project>/` and are rendered with `<Image>` (`widths` + `sizes`). `public/` only has the favicon and `og.jpg`, the share image.
-- Styles: Tailwind 4, no JS config. Color tokens (`bg-fondo`, `text-suave`…), breakpoints (`xs` = 460px, `md` = 900px) and shared utilities (`titulo`, `subtitulo`, `boton`, `fila`) are in `src/styles/global.css`.
+- Styles: Tailwind 4, no JS config. Color tokens (`bg-fondo`, `text-suave`…), breakpoints (`xs` = 460px, `md` = 900px) and spacing (`px-lado`, `py-seccion`) and shared utilities (`titulo`, `subtitulo`, `boton`, `fila`) are in `src/styles/global.css`. Tailwind only scans `src/` (`source("..")`); keep it that way, docs and agent skills in the repo contain class names.
 - Theme: tokens use `light-dark()` and follow `<meta name="color-scheme">`. It defaults to the system; `ThemeToggle.astro` stores an override in `localStorage['color-scheme']` only when it differs from the system. Use the `dark:` variant only for non-color differences.
 - `tsconfig.json` only `extends: astro/tsconfigs/strict`; treat strict TS as enforced.
 

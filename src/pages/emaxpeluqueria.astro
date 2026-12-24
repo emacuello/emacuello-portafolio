@@ -8,7 +8,9 @@ import tienda from '../assets/emax/tienda.jpg';
 import panel from '../assets/emax/panel.jpg';
 import email from '../assets/emax/email.jpg';
 
-const lila = 'bg-[#e3b4f5] text-[#1c0a24]';
+const lead =
+	'Turnos y tienda online para una peluquería, con panel propio para cada cliente.';
+const lila = 'bg-lila text-[#1c0a24]';
 const lado =
 	'grid items-center gap-x-14 gap-y-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]';
 
@@ -17,7 +19,7 @@ const nodo = 'rounded-2xl px-[22px] py-[18px]';
 const nodoTitulo = 'block text-[21px] leading-[1.25]';
 const nodoTexto = 'mt-1 block text-[17px] leading-[1.4]';
 const etiqueta =
-	'absolute top-1/2 left-1/2 -translate-1/2 rounded-lg bg-[#b36bd6] px-2.5 py-0.5 text-[16px] leading-[1.5] font-[680] text-tinta';
+	'absolute top-1/2 left-1/2 -translate-1/2 rounded-lg bg-orquidea px-2.5 py-0.5 text-[16px] leading-[1.5] font-[680] text-tinta';
 const servicios = [
 	{
 		via: 'HTTP',
@@ -39,13 +41,13 @@ const servicios = [
 
 <Layout
 	title="Emax Peluquería, caso de Emanuel Cuello"
-	description="Turnos y tienda online para una peluquería, con panel propio para cada cliente."
+	description={lead}
 >
 	<main>
 		<CaseHero
 			title="Emax Peluquería"
 			titleClass="text-[clamp(44px,10.8vw,172px)] leading-[0.9]"
-			lead="Turnos y tienda online para una peluquería, con panel propio para cada cliente."
+			lead={lead}
 			appHref="https://emaxpeluqueria.vercel.app/"
 			buttonClass={lila}
 			facts={{
@@ -59,14 +61,14 @@ const servicios = [
 			<Image
 				src={avatar}
 				alt="Avatar de Emanuel con luz violeta"
-				widths={[400, 660, 940]}
+				widths={[400, 680, 940]}
 				sizes="(max-width: 900px) 92vw, min(660px, 46vw)"
 				class="w-full"
 				priority
 			/>
 		</CaseHero>
 
-		<section class="bg-[#e3b4f5] px-[max(4vw,20px)] py-[clamp(20px,4vw,56px)]">
+		<section class="bg-lila px-lado py-[clamp(20px,4vw,56px)]">
 			<Image
 				src={tienda}
 				alt="Tienda de Emax Peluquería con productos y carrito"
@@ -76,7 +78,7 @@ const servicios = [
 			/>
 		</section>
 
-		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+		<section class="px-lado py-seccion">
 			<div class={lado}>
 				<div class="flex flex-col gap-5">
 					<h2 class="subtitulo">
@@ -99,7 +101,7 @@ const servicios = [
 		</section>
 
 		<section
-			class="bg-[#2a0f33] px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)] text-white"
+			class="bg-ciruela px-lado py-seccion text-white"
 		>
 			<h2 class="subtitulo">Cinco servicios, una sola entrada</h2>
 			<p class="mt-[18px] mb-[52px] max-w-[66ch] text-[20px]">
@@ -110,12 +112,12 @@ const servicios = [
 			<div
 				class="grid items-center md:grid-cols-[minmax(0,3fr)_40px_minmax(0,4fr)_minmax(0,7fr)]"
 			>
-				<div class:list={[nodo, 'bg-[#4a2159]']}>
+				<div class:list={[nodo, 'bg-uva']}>
 					<strong class={nodoTitulo}>Cliente</strong>
 					<span class={nodoTexto}>React y Vite<br />Vercel</span>
 				</div>
 				<span
-					class="h-7 w-[3px] justify-self-center bg-[#b36bd6] md:h-[3px] md:w-full"
+					class="h-7 w-[3px] justify-self-center bg-orquidea md:h-[3px] md:w-full"
 				></span>
 				<div class:list={[nodo, lila]}>
 					<strong class={nodoTitulo}>API gateway</strong>
@@ -126,15 +128,15 @@ const servicios = [
 				<div class="mt-3.5 md:mt-0">
 					<div class="relative grid auto-rows-fr gap-3.5">
 						<span
-							class="absolute -top-3.5 bottom-[14.5%] left-0 w-[3px] bg-[#b36bd6] md:top-[14.5%]"
+							class="absolute -top-3.5 bottom-[14.5%] left-0 w-[3px] bg-orquidea md:top-[14.5%]"
 						></span>
 						{
 							servicios.map(({ via, nombre, detalle }) => (
 								<div class="grid grid-cols-[84px_minmax(0,1fr)] items-center md:grid-cols-[120px_minmax(0,1fr)]">
-									<span class="relative h-[3px] bg-[#b36bd6]">
+									<span class="relative h-[3px] bg-orquidea">
 										<span class={etiqueta}>{via}</span>
 									</span>
-									<div class:list={[nodo, 'bg-[#4a2159]']}>
+									<div class:list={[nodo, 'bg-uva']}>
 										<strong class={nodoTitulo}>{nombre}</strong>
 										<span class={nodoTexto}>{detalle}</span>
 									</div>
@@ -143,10 +145,10 @@ const servicios = [
 						}
 					</div>
 					<div class="pl-[84px] md:pl-[120px]">
-						<div class="relative ml-12 h-[52px] w-[3px] bg-[#b36bd6]">
+						<div class="relative ml-12 h-[52px] w-[3px] bg-orquidea">
 							<span class={etiqueta}>HTTP</span>
 						</div>
-						<div class:list={[nodo, 'bg-[#4a2159]']}>
+						<div class:list={[nodo, 'bg-uva']}>
 							<strong class={nodoTitulo}>Tokens de acceso</strong>
 							<span class={nodoTexto}>Express. Vercel. Solo lo usa Emails</span>
 						</div>
@@ -155,7 +157,7 @@ const servicios = [
 			</div>
 		</section>
 
-		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+		<section class="px-lado py-seccion">
 			<div class={lado}>
 				<Image
 					src={email}
@@ -185,7 +187,7 @@ const servicios = [
 		<CaseNext
 			title="YouDrive"
 			href="/youdrive"
-			class="bg-[#4a2159]"
+			class="bg-uva"
 			buttonClass={lila}
 		/>
 	</main>

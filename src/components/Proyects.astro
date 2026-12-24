@@ -16,14 +16,14 @@ const shot =
 
 <section id="proyectos">
 	<h2
-		class="titulo px-[max(4vw,20px)] pt-[clamp(64px,8vw,120px)] pb-10"
+		class="titulo px-lado pt-seccion pb-10"
 	>
 		Proyectos
 	</h2>
 
 	<div class="flex flex-col gap-4 px-[max(1.1vw,8px)]">
 		<article
-			class="overflow-hidden rounded-[28px] bg-[#0d3f43] px-[clamp(20px,3vw,44px)] py-[clamp(28px,4.4vw,64px)] text-white"
+			class="overflow-hidden rounded-[28px] bg-petroleo px-[clamp(20px,3vw,44px)] py-[clamp(28px,4.4vw,64px)] text-white"
 		>
 			<div
 				class="grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14"
@@ -46,7 +46,7 @@ const shot =
 						<a
 							href="/adoptree"
 							aria-label="Ver el caso Adoptree"
-							class="boton bg-[#ff8a1f] text-tinta">Ver el caso</a
+							class="boton bg-naranja text-tinta">Ver el caso</a
 						>
 						<a
 							href="https://adoptree.emacuello.dev/"
@@ -86,7 +86,7 @@ const shot =
 					'Docker Compose actualiza la API',
 				]}
 				step="bg-[#1f6163]"
-				last="bg-[#ff8a1f] text-tinta"
+				last="bg-naranja text-tinta"
 			/>
 			<p class="mt-[18px] text-[#cde6e4]">
 				Si un paso falla, se abre un issue en GitHub asignado a quien hizo el
@@ -95,14 +95,14 @@ const shot =
 		</article>
 
 		<div class="grid gap-4 md:grid-cols-2">
-			<article class:list={[card, 'bg-[#2a0f33] text-white']}>
+			<article class:list={[card, 'bg-ciruela text-white']}>
 				<div class={text}>
 					<ProyectCard
 						title="Emax Peluquería"
 						tech="NestJS, Express, React, Redis, MongoDB"
-						techClass="text-[#e3b4f5]"
+						techClass="text-lila"
 						caseHref="/emaxpeluqueria"
-						caseClass="bg-[#e3b4f5] text-[#1c0a24]"
+						caseClass="bg-lila text-[#1c0a24]"
 						appHref="https://emaxpeluqueria.vercel.app/"
 					>
 						Turnos y tienda para una peluquería. La hice completa, del modelo de

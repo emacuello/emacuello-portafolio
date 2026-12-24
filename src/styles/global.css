@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Solo src: si no, Tailwind también toma clases de docs y skills del repo */
+@import "tailwindcss" source("..");
 
 /* Modo oscuro: el del sistema, salvo que <meta name="color-scheme"> fije otro.
    Los colores no lo necesitan (usan light-dark()); es para lo que no es color. */
@@ -39,6 +40,18 @@
 	--color-lima-acento: light-dark(#05070f, #c6f432);
 	--color-lima-boton: light-dark(#05070f, #c6f432);
 	--color-lima-boton-texto: light-dark(#ffffff, #05070f);
+
+	/* Colores de proyecto, iguales en ambos temas */
+	--color-petroleo: #0d3f43;
+	--color-naranja: #ff8a1f;
+	--color-ciruela: #2a0f33;
+	--color-uva: #4a2159;
+	--color-orquidea: #b36bd6;
+	--color-lila: #e3b4f5;
+
+	/* Margen lateral de la página y alto de sección */
+	--spacing-lado: max(4vw, 20px);
+	--spacing-seccion: clamp(64px, 8vw, 120px);
 
 	--color-azul: #1a4dff;
 	--color-tinta: #05070f;

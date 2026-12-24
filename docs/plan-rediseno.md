@@ -171,13 +171,26 @@ Salen de estas páginas, porque el canvas no los incluye: diagramas entidad-rela
 
 **Listo cuando:** `git grep` no encuentra `7456FF`, `Carrousel` ni `ClientRouter` fuera de este plan.
 
-### Fase 6. Verificación y salida
-- [ ] `pnpm build` sin errores de tipos.
-- [ ] Las cinco páginas a 390, 900 y 1440 px, en claro y oscuro, comparadas con el canvas. En el celular solo el inicio tiene pantalla propia; los casos siguen las reglas responsive del diseño.
-- [ ] Recorrido completo por teclado, y zoom al 200 % sin scroll horizontal.
-- [ ] Lighthouse en inicio y Adoptree: accesibilidad 100, rendimiento móvil 90 o más.
-- [ ] Todos los enlaces externos responden (hoy responden todos los revisados; LinkedIn se prueba a mano).
-- [ ] Preview de Vercel revisada por vos, merge y control de `portafolio.emacuello.dev`.
+### Fase 6. Verificación
+- [x] `pnpm build` sin errores de tipos.
+- [x] Las cinco páginas de 320 a 1920 px, en claro y oscuro, comparadas con el canvas.
+- [x] Recorrido completo por teclado, y zoom al 200 % y 400 % sin scroll horizontal.
+- [x] Lighthouse: accesibilidad y SEO 100 en las cinco páginas; rendimiento móvil en inicio y Adoptree, 90 o más.
+- [x] Enlaces externos. LinkedIn bloquea las consultas automáticas y se prueba a mano.
+
+### Fase 7. Revisión de código
+Con las skills `astro`, `accessibility`, `seo` y `tailwind-css-patterns`.
+
+- [x] Tailwind limitado a `src/`: las skills y los docs del repo sumaban 20 KB de clases sin uso.
+- [x] Colores de proyecto, margen lateral y alto de sección como tokens, en lugar de valores repetidos.
+- [x] La bajada de cada caso se escribe una vez y sirve también de descripción para buscadores.
+- [x] Enlace "Saltar al contenido" para teclado.
+- [x] Tamaños del avatar ajustados a celulares.
+- [x] Datos estructurados de persona en el inicio.
+
+### Fase 8. Salida
+- [ ] Preview de Vercel revisada por vos, incluido el enlace de LinkedIn.
+- [ ] Merge y control de `portafolio.emacuello.dev`.
 
 **Vuelta atrás:** volver al despliegue anterior desde Vercel.
 

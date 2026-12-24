@@ -10,7 +10,9 @@ import issue from '../assets/adoptree/issue.jpg';
 import nodeExporter from '../assets/adoptree/node-exporter.jpg';
 import requests from '../assets/adoptree/requests.jpg';
 
-const naranja = 'bg-[#ff8a1f] text-tinta';
+const lead =
+	'Una plataforma para adoptar un árbol cítrico por una cuota anual y recibir parte de la cosecha en casa.';
+const naranja = 'bg-naranja text-tinta';
 const entorno =
 	'flex flex-col gap-5 rounded-3xl p-[clamp(24px,3vw,40px)]';
 const entornoTitulo =
@@ -24,13 +26,13 @@ const panel = {
 
 <Layout
 	title="Adoptree, caso de Emanuel Cuello"
-	description="Una plataforma para adoptar un árbol cítrico por una cuota anual y recibir parte de la cosecha en casa."
+	description={lead}
 >
 	<main>
 		<CaseHero
 			title="Adoptree"
 			titleClass="text-[clamp(60px,18.6vw,300px)] leading-[0.88]"
-			lead="Una plataforma para adoptar un árbol cítrico por una cuota anual y recibir parte de la cosecha en casa."
+			lead={lead}
 			appHref="https://adoptree.emacuello.dev/"
 			buttonClass={naranja}
 			facts={{
@@ -44,14 +46,14 @@ const panel = {
 			<Image
 				src={avatar}
 				alt="Avatar de Emanuel con campera verde"
-				widths={[400, 660, 940]}
+				widths={[400, 680, 940]}
 				sizes="(max-width: 900px) 92vw, min(660px, 46vw)"
 				class="w-full"
 				priority
 			/>
 		</CaseHero>
 
-		<section class="bg-[#ff8a1f] px-[max(4vw,20px)] py-[clamp(20px,4vw,56px)]">
+		<section class="bg-naranja px-lado py-[clamp(20px,4vw,56px)]">
 			<Image
 				src={inicio}
 				alt="Página de inicio de Adoptree"
@@ -61,7 +63,7 @@ const panel = {
 			/>
 		</section>
 
-		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+		<section class="px-lado py-seccion">
 			<div
 				class="grid items-center gap-x-14 gap-y-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
 			>
@@ -99,7 +101,7 @@ const panel = {
 			</div>
 		</section>
 
-		<section class="px-[max(4vw,20px)] pb-[clamp(64px,8vw,120px)]">
+		<section class="px-lado pb-seccion">
 			<h2 class="subtitulo mb-10">Dos entornos separados</h2>
 			<div class="grid gap-6 md:grid-cols-2">
 				<div class:list={[entorno, 'bg-menta']}>
@@ -113,7 +115,7 @@ const panel = {
 						de Docker Hub.
 					</p>
 				</div>
-				<div class:list={[entorno, 'bg-[#0d3f43] text-white']}>
+				<div class:list={[entorno, 'bg-petroleo text-white']}>
 					<h3 class={entornoTitulo}>Producción</h3>
 					<p>
 						<strong>Frontend en Vercel.</strong> Con analíticas de visitas y tráfico.
@@ -127,7 +129,7 @@ const panel = {
 		</section>
 
 		<section
-			class="bg-banda px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)] text-white"
+			class="bg-banda px-lado py-seccion text-white"
 		>
 			<div class="fila mb-11 items-end">
 				<h2 class="subtitulo">Monitoreo</h2>

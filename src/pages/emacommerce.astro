@@ -8,6 +8,8 @@ import avatar from '../assets/avatar/azul.webp';
 import swagger from '../assets/emacommerce/swagger.jpg';
 import respuesta from '../assets/emacommerce/respuesta.jpg';
 
+const lead =
+	'La API de un ecommerce de tecnología: productos, órdenes, usuarios e imágenes.';
 const blanco = 'bg-white text-tinta';
 const metodos = {
 	GET: 'bg-azul',
@@ -68,13 +70,13 @@ const grupos: {
 
 <Layout
 	title="Emacommerce, caso de Emanuel Cuello"
-	description="La API de un ecommerce de tecnología: productos, órdenes, usuarios e imágenes."
+	description={lead}
 >
 	<main>
 		<CaseHero
 			title="Emacommerce"
 			titleClass="text-[clamp(34px,min(11.5vw,12.8vw-5px),186px)] leading-[0.9]"
-			lead="La API de un ecommerce de tecnología: productos, órdenes, usuarios e imágenes."
+			lead={lead}
 			appHref="https://emacommerce.vercel.app/api"
 			appLabel="Ver la documentación"
 			buttonClass={blanco}
@@ -89,14 +91,14 @@ const grupos: {
 			<Image
 				src={avatar}
 				alt="Avatar de Emanuel sobre azul"
-				widths={[400, 660, 992]}
+				widths={[400, 680, 992]}
 				sizes="(max-width: 900px) 92vw, min(660px, 46vw)"
 				class="w-full"
 				priority
 			/>
 		</CaseHero>
 
-		<section class="bg-[#a9cef5] px-[max(4vw,20px)] py-[clamp(20px,4vw,56px)]">
+		<section class="bg-[#a9cef5] px-lado py-[clamp(20px,4vw,56px)]">
 			<Image
 				src={swagger}
 				alt="Documentación de la API en Swagger"
@@ -106,7 +108,7 @@ const grupos: {
 			/>
 		</section>
 
-		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+		<section class="px-lado py-seccion">
 			<h2 class="subtitulo">Todo se puede probar desde el navegador</h2>
 			<p class="mt-[18px] mb-11 max-w-[66ch] text-[20px]">
 				Cada endpoint está documentado en Swagger, con sus datos de entrada y
@@ -145,7 +147,7 @@ const grupos: {
 		</section>
 
 		<section
-			class="bg-tinta px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)] text-white"
+			class="bg-tinta px-lado py-seccion text-white"
 		>
 			<div
 				class="grid items-center gap-x-14 gap-y-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
@@ -171,7 +173,7 @@ const grupos: {
 			</div>
 		</section>
 
-		<section class="px-[max(4vw,20px)] py-[clamp(64px,8vw,120px)]">
+		<section class="px-lado py-seccion">
 			<h2 class="subtitulo mb-11">Del push a la imagen, sin pasos a mano</h2>
 			<Pipeline
 				large

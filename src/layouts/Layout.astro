@@ -44,6 +44,11 @@ const url = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
 		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 	<body>
+		<a
+			href="#inicio"
+			class="absolute top-4 left-4 z-10 -translate-y-24 rounded-xl bg-tinta px-5 py-3 font-semibold text-white focus:translate-y-0"
+			>Saltar al contenido</a
+		>
 		<slot />
 	</body>
 </html>
